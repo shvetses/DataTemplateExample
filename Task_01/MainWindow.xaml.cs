@@ -9,10 +9,11 @@ namespace Task_01
 
     public partial class MainWindow : Window
     {
-        public ObservableCollection<Problem> problems = new ObservableCollection<Problem>();
+        public ObservableCollection<Problem> problems {get;} = new ObservableCollection<Problem>();
         public MainWindow()
         {
             InitializeComponent();
+            DataContext=this;
             problems.Add(new Problem()
             {
                 ProblemName = "Задача 1",
@@ -24,7 +25,7 @@ namespace Task_01
             {
                 ProblemName = "Задача 2",
                 Description = "Полить цветы",
-                Priority = 1,
+                Priority = 3,
                 ProblemType = ProblemTypes.Home
             });
             problems.Add(new Problem()
@@ -34,7 +35,7 @@ namespace Task_01
                 Priority = 1,
                 ProblemType = ProblemTypes.Home
             });
-            lstBox.ItemsSource = problems;
+            // lstBox.ItemsSource = problems;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -42,8 +43,8 @@ namespace Task_01
              problems.Add(new Problem()
             {
                 ProblemName = "Задача 4",
-                Description = "Подготовить отчет",
-                Priority = 2,
+                Description = "Сделать отчет",
+                Priority = 1,
                 ProblemType = ProblemTypes.Work
             });
         }

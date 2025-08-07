@@ -10,48 +10,25 @@
     Height="650"
     mc:Ignorable="d">
     <Window.Resources>
-        <local:PriorityConverter x:Key="PriorityConverter" />
-        <DataTemplate x:Key="ProblemDataTemplate">
-            <Border
-                x:Name="border"
-                Padding="10"
-                BorderBrush="Green"
-                BorderThickness="1"
-                CornerRadius="10">
+        <local:PriorityConverter x:Key="PriorityConverter"/>
+        <DataTemplate x:Key="ListBoxTemplate">
+            <Border x:Name="border" BorderBrush="Green" BorderThickness="1" CornerRadius="10" Padding="10">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition />
-                        <RowDefinition />
+                        <RowDefinition/>
+                        <RowDefinition/>
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
 
-                    <Image
-                        Grid.Row="0"
-                        Grid.RowSpan="2"
-                        Grid.Column="0"
-                        Width="100"
-                        Height="100"
-                        Source="{Binding Priority, Converter={StaticResource PriorityConverter}}" />
-                    <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Text="Название: " />
-                    <TextBlock
-                        Grid.Row="0"
-                        Grid.Column="2"
-                        Text="{Binding ProblemName}" />
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Text="Описание: " />
-                    <TextBlock
-                        Grid.Row="1"
-                        Grid.Column="2"
-                        Text="{Binding Description}" />
+                    <Image Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Width="100" Height="100" Source="{Binding Priority, Converter={StaticResource PriorityConverter}}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="Название: "/>
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding ProblemName}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Описание: "/>
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Description}"/>
                 </Grid>
             </Border>
             <DataTemplate.Triggers>
@@ -59,7 +36,7 @@
                     <DataTrigger.Value>
                         <local:ProblemTypes>Work</local:ProblemTypes>
                     </DataTrigger.Value>
-                    <Setter TargetName="border" Property="BorderBrush" Value="Red" />
+                    <Setter TargetName="border" Property="BorderBrush" Value="Red"/>
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>
@@ -69,22 +46,20 @@
             HorizontalAlignment="Center"
             FontSize="20"
             Text="Список дел:" />
-        <ListBox
+        <ListBox 
+            ItemsSource="{Binding problems}"            
             Name="lstBox"
             Width="400"
             Margin="10"
             HorizontalContentAlignment="Stretch"
-            ItemTemplate="{StaticResource ProblemDataTemplate}" >
+            ItemTemplate="{StaticResource ListBoxTemplate}" >
             <ListBox.ItemsPanel>
-                 <ItemsPanelTemplate>
-                     <StackPanel Orientation="Horizontal"/>
-                 </ItemsPanelTemplate>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
             </ListBox.ItemsPanel>
             </ListBox>
-        <Button
-            Margin="10"
-            Click="Button_Click"
-            Content="Добавить" />
+        <Button Content="Добавить" Click="Button_Click"/>
 
     </StackPanel>
 </Window>
